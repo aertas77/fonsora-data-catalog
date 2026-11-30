@@ -1,14 +1,16 @@
-# Fonsora Canadian data catalog
+# Find and cite public datasets with Fonsora
 
-Find free Canadian datasets on labour, housing, electricity, agriculture, transportation, and municipal services. Fonsora publishes downloadable CSV and Parquet releases with coverage, source links, attribution and file checksums.
+Which housing datasets cover the years you want to study? Search Fonsora for a topic, pick two editions, and compare their dates, sources and row counts before downloading. [Try a housing search](https://fonsora.net/data/?explore=1&q=housing)
 
-- [Browse the datasets](https://fonsora.net/data/)
+Working in a notebook or building a data agent? The same search is free to run without an API key. Follow a result to its source, download conditions and file checksums, or export a citation in BibTeX, RIS or CSL JSON. [Try the JSON search](https://fonsora.net/data/catalog.json?view=search&q=housing&limit=5&fields=identifier%2Cname%2Crows) · [API help](https://fonsora.net/data/catalog.json?view=help)
+
+- [Browse all currently available datasets](https://fonsora.net/data/)
 - [Read the live catalog as JSON](https://fonsora.net/data/catalog.json)
 - [Use the guide for data agents](https://fonsora.net/llms.txt)
 
-## Find a dataset
+## Canadian data examples
 
-To study monthly electricity generation in Alberta, British Columbia and Saskatchewan, use the catalog to find the reporting period, the original source, and the files available for analysis.
+The electricity walkthrough compares monthly generation in Alberta, British Columbia and Saskatchewan. This query checks the current catalog for the edition and returns its source, reporting period and download links when available.
 
 ```sh
 curl -fsS https://fonsora.net/data/catalog.json |
@@ -16,13 +18,13 @@ curl -fsS https://fonsora.net/data/catalog.json |
       {name, url, temporalCoverage, isBasedOn, creditText, license, distribution}'
 ```
 
-The `distribution` array gives the content URL, format and SHA-256 checksum of each file. Get the current file URL from the catalog when you download. Each release identifies its licence and attribution. Some CMHC releases require an agreement before download.
+The `distribution` array gives the content URL, format and SHA-256 checksum of each file. Get the current file URL from the catalog when you download. Each release identifies its licence and attribution. Check the edition page for any agreement required before download.
 
-To explore those figures in a browser, [compare wind and solar’s share of monthly generation](https://fonsora.net/examples/western-electricity/). The example reads Fonsora’s electricity CSV and cites the underlying Statistics Canada table.
+The walkthrough shows how to calculate the share of generation from wind and solar and cites the underlying Statistics Canada table. [Explore the electricity example](https://fonsora.net/examples/western-electricity/)
 
 ## Run a comparison
 
-The Calgary example reads the latest month available in the permits dataset and compares the number of permits issued with the same month a year earlier. The Python script uses the standard library and prints the City of Calgary source alongside the result.
+The Calgary walkthrough shows how to compare the number of building permits issued in one month with the same month a year earlier. Its Python example uses the standard library and identifies the City of Calgary as the source.
 
 - [Walkthrough and source links](https://fonsora.net/examples/calgary-building-permits/)
 - [View or download the Python script on GitHub Gist](https://gist.github.com/aertas77/575ded3701982a34249aea32bbc761ac)
