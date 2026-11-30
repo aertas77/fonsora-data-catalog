@@ -10,7 +10,7 @@ Working in a notebook or building a data agent? The same search is free to run w
 
 ## Canadian data examples
 
-The electricity walkthrough compares monthly generation in Alberta, British Columbia and Saskatchewan. This query checks the current catalog for the edition and returns its source, reporting period and download links when available.
+The electricity walkthrough compares annual 2007 net generation in Alberta, British Columbia and Saskatchewan. This query checks the current catalog for the edition and returns its source, reporting period and download links when available.
 
 ```sh
 curl -fsS https://fonsora.net/data/catalog.json |
@@ -20,7 +20,7 @@ curl -fsS https://fonsora.net/data/catalog.json |
 
 The `distribution` array gives the content URL, format and SHA-256 checksum of each file. Get the current file URL from the catalog when you download. Each release identifies its licence and attribution. Check the edition page for any agreement required before download.
 
-The walkthrough shows how to calculate the share of generation from wind and solar and cites the underlying Statistics Canada table. [Explore the electricity example](https://fonsora.net/examples/western-electricity/)
+The notebook checks the CSV checksum, calculates each province’s share of the three-province total, and prints the original Statistics Canada source. [Read the notebook](western-electricity-2007.ipynb) · [Run in Colab](https://colab.research.google.com/github/aertas77/fonsora-data-catalog/blob/main/western-electricity-2007.ipynb) · [Walkthrough](https://fonsora.net/examples/western-electricity/)
 
 ## Run a comparison
 
