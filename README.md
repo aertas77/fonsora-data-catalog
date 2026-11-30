@@ -22,6 +22,8 @@ The `distribution` array gives the content URL, format and SHA-256 checksum of e
 
 The notebook checks the CSV checksum, calculates each province’s share of the three-province total, and prints the original Statistics Canada source. [Read the notebook](western-electricity-2007.ipynb) · [Run in Colab](https://colab.research.google.com/github/aertas77/fonsora-data-catalog/blob/main/western-electricity-2007.ipynb) · [Walkthrough](https://fonsora.net/examples/western-electricity/)
 
+The Canadian air pollutant emissions notebook compares six national estimates in 2017 and 2023 using each pollutant’s 1990 baseline. It checks the six reviewed CSVs before calculating the changes in percentage points. [Read the notebook](canada-air-pollutants.ipynb) · [Run in Colab](https://colab.research.google.com/github/aertas77/fonsora-data-catalog/blob/main/canada-air-pollutants.ipynb)
+
 ## Run a comparison
 
 The Calgary walkthrough shows how to compare the number of building permits issued in one month with the same month a year earlier. Its Python example uses the standard library and identifies the City of Calgary as the source.
