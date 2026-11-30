@@ -7,15 +7,22 @@ on:
     paths:
       - western-electricity-2007.ipynb
       - .github/workflows/verify-electricity.yml
+      - .github/scripts/notify_indexnow.py
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: public-electricity-verification
+  cancel-in-progress: false
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Run the notebook against the public catalog and checksum the CSV
@@ -24,11 +31,6 @@ jobs:
           import json
           import os
           from pathlib import Path
-          from urllib.request import build_opener, install_opener
-
-          opener = build_opener()
-          opener.addheaders = [("User-Agent", "FonsoraReleaseVerifier/electricity-notebook")]
-          install_opener(opener)
           notebook = json.loads(Path("western-electricity-2007.ipynb").read_text())
           namespace = {}
           for cell in notebook["cells"]:
@@ -36,6 +38,31 @@ jobs:
                   exec("".join(cell["source"]), namespace)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print("The public edition record and CSV passed the notebook's checksum and coverage checks.", file=summary)
+      - name: Check search crawler rules and the public walkthrough
+        shell: python
+        run: |
+          from urllib.request import Request, urlopen
+          from urllib.robotparser import RobotFileParser
+
+          root = "https://fonsora.net"
+          urls = [root + path for path in ["/examples/western-electricity/",
+                  "/data/western-electricity/electricity-generation/", "/data/catalog.json"]]
+          def read(url):
+              request = Request(url, headers={"User-Agent": "FonsoraReleaseVerifier/discovery"})
+              with urlopen(request, timeout=30) as response:
+                  return response.read().decode()
+          rules = RobotFileParser()
+          rules.parse(read(root + "/robots.txt").splitlines())
+          for bot in ["OAI-SearchBot", "Googlebot", "bingbot", "Claude-SearchBot", "PerplexityBot"]:
+              for url in urls:
+                  if not rules.can_fetch(bot, url):
+                      raise ValueError(f"robots.txt disallows {bot} on {url}")
+          page = read(urls[0])
+          for marker in ["https://schema.org/Dataset", 'itemprop="description"',
+                         "western-electricity-2007.ipynb", urls[1]]:
+              if marker not in page:
+                  raise ValueError(f"Missing walkthrough element: {marker}")
+          print("The walkthrough, edition link, Dataset markup and crawler rules passed.")
       - name: Record the site's public activity counters
         if: ${{ !cancelled() }}
         shell: python
@@ -43,9 +70,11 @@ jobs:
           import json
           import os
           from datetime import datetime, timezone
-          from urllib.request import urlopen
+          from urllib.request import Request, urlopen
 
-          with urlopen("https://fonsora.net/data/activity.json", timeout=30) as response:
+          request = Request("https://fonsora.net/data/activity.json",
+                            headers={"User-Agent": "FonsoraReleaseVerifier/weekly-activity"})
+          with urlopen(request, timeout=30) as response:
               activity = json.load(response)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print("\n## Site-wide activity snapshot\n", file=summary)
@@ -54,3 +83,16 @@ jobs:
               print(f"- Requests from self-identified AI user agents: {activity['crawler_requests']}", file=summary)
               print(f"- Full CSV downloads from all visitors: {activity['csv_downloads']}", file=summary)
               print(f"- Full Parquet downloads from all visitors: {activity['parquet_downloads']}", file=summary)
+              print("- The notebook smoke test contributes one ordinary CSV download per successful run.", file=summary)
+
+      - name: Notify IndexNow when a published page changes
+        if: ${{ !cancelled() }}
+        run: |
+          python3 .github/scripts/notify_indexnow.py
+          if [ -n "$(git status --porcelain -- .github/indexnow-state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- .github/indexnow-state.json
+            git commit -m "Record acknowledged Fonsora IndexNow notification"
+            git push origin HEAD:main
+          fi
