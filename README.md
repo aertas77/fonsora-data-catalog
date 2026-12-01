@@ -8,6 +8,10 @@ Working in a notebook or building a data agent? The same search is free to run w
 - [Read the live catalog as JSON](https://fonsora.net/data/catalog.json)
 - [Use the guide for data agents](https://fonsora.net/llms.txt)
 
+## Explore every collection
+
+Browse the November 30, 2026 directory of 412 dataset editions across 28 collections. Each entry links to its Fonsora page for source notes, current availability and download terms. The notebook searches the live catalog and can verify a selected CSV or Parquet file. [Browse the full directory](directory/README.md) · [Download the directory as JSON Lines](directory/editions.jsonl) · [Open the notebook in Colab](https://colab.research.google.com/github/aertas77/fonsora-data-catalog/blob/main/explore-fonsora.ipynb)
+
 ## Canadian data examples
 
 The electricity walkthrough compares annual 2007 net generation in Alberta, British Columbia and Saskatchewan. This query checks the current catalog for the edition and returns its source, reporting period and download links when available.
