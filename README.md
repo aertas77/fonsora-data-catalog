@@ -8,6 +8,14 @@ Working in a notebook or building a data agent? The same search is free to run w
 - [Read the live catalog as JSON](https://fonsora.net/data/catalog.json)
 - [Use the guide for data agents](https://fonsora.net/llms.txt)
 
+## Find data for an agent
+
+On December 2, 2026, the live catalog listed 630 dataset editions in 28 collections. Of those, 621 offered direct downloads and nine required an agreement. Search the live catalog for current availability. [Collection finder for Excel or Google Sheets](agent-guide/collection-finder.csv)
+
+1. Search for a topic and add `access=open` when you need a direct download. Each result gives the edition identifier, dates and landing page. [Try a housing search](https://fonsora.net/data/catalog.json?view=search&q=housing&access=open&limit=3)
+2. Use the edition identifier to request its manifest. Read the terms, select a format, download the file and compare its SHA-256 with the value in the manifest. [Electricity edition manifest](https://fonsora.net/data/catalog.json?view=manifest&id=western-electricity%2Felectricity-generation)
+3. Cite the original source alongside the Fonsora edition. [Electricity edition citation](https://fonsora.net/data/catalog.json?view=cite&id=western-electricity%2Felectricity-generation&format=bibtex)
+
 ## Explore every collection
 
 Browse the November 30, 2026 directory of 412 dataset editions across 28 collections. Each entry links to its Fonsora page for source notes, current availability and download terms. The notebook searches the live catalog and can verify a selected CSV or Parquet file. [Browse the full directory](directory/README.md) · [Download the directory as JSON Lines](directory/editions.jsonl) · [Open the notebook in Colab](https://colab.research.google.com/github/aertas77/fonsora-data-catalog/blob/main/explore-fonsora.ipynb)
