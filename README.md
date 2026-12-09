@@ -7,6 +7,9 @@ Fonsora (`https://fonsora.net`) publishes **19,622 refined, legally reviewed pub
 - **Remote MCP server (15 tools, no auth):** `https://fonsora.net/mcp` (Official MCP Registry: `io.github.aertas77/fonsora`)
 - **Browse all 60 collections:** https://fonsora.net/data/
 - **Agent quickstart & connection guides:** https://fonsora.net/agents/
+- **Methodology, provenance & primary agencies (E-E-A-T):** https://fonsora.net/about/
+- **Comprehensive FAQ (18 AEO answers):** https://fonsora.net/faq/
+- **Entity fact sheet (JSON):** https://fonsora.net/.well-known/entity.json
 - **LLM guides:** https://fonsora.net/llms.txt · https://fonsora.net/llms-full.txt
 - **OpenAPI 3.1 spec:** https://fonsora.net/openapi.json
 - **Markdown site search:** `https://fonsora.net/.well-known/search?q={query}`
