@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aertas77/fonsora",
+  "title": "Fonsora Public Dataset Catalog",
+  "description": "Search 19,622 global, U.S. & Canadian datasets via 15 keyless MCP tools; download CSV & Parquet.",
+  "version": "1.1.0",
+  "websiteUrl": "https://fonsora.net/agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fonsora.net/mcp"
+    }
+  ]
+}
